@@ -19,7 +19,7 @@ API, and the console translates the game's shaders itself: nothing has to be pre
 
 - A Nintendo Switch running custom firmware ([Atmosphère](https://github.com/Atmosphere-NX/Atmosphere)).
 - A disc image of Operation Darkness (USA), made from your own disc. Only the USA release has been tested.
-- About 5 GB free on the SD card (4.6 GB of game files, plus the translated shaders and your saves). FAT32 and
+- About 5 GB free on the SD card (4.6 GB of game files, plus the prepared shaders and your saves). FAT32 and
   exFAT both work: no game file is larger than 4 GB.
 - [Python 3](https://www.python.org) on your computer, to extract the game files from the disc image (or any Xbox
   360 ISO extraction tool that keeps the folder layout).
@@ -45,79 +45,101 @@ API, and the console translates the game's shaders itself: nothing has to be pre
    You can also start the game by holding **R** while starting any installed game (title override), but it then
    gets only three CPU cores. Launching from the Album (applet mode) is not supported.
 
-On the first launch, an installation screen with a progress bar appears while the console finds the game's shaders
-and translates them for its GPU. It takes a few minutes (about six on our console); then the game starts. The next
-launches skip this step.
+On the first launch, the console does two things, each behind a screen with a progress bar. Please do not turn it off
+meanwhile:
+
+- it compares your game files with the original disc's, and tells you which ones are missing or different;
+- it finds the game's shaders in your files and prepares them for its GPU.
+
+It takes about eight minutes on a Switch Lite. Then the game starts, and the next launches skip both steps.
 
 Your folder then looks like this:
 
 ```text
 /switch/operation-darkness-nx/
   operation-darkness-nx.nro
-  opdarkness.toml             (optional settings, written empty on the first launch)
+  opdarkness.toml             (optional settings, written on the first launch)
   game_root/                  (the game files, from your disc image)
   opdarkness/                 (your saves)
-  deko3d_shaders.bin, ...     (the translated shaders, written by the installation)
+  deko3d_shaders.bin, ...     (the prepared shaders)
+  files_checked.txt           (your game files were found right)
   logs/                       (log files)
 ```
 
-> [!NOTE]
-> A few shaders are built by the game itself during play. The console translates them in the background the first
-> time they are needed: something can be missing on screen for a fraction of a second, once.
+### Updating from an earlier version
 
-**Updating:** replace `operation-darkness-nx.nro` with the new one. Your game files and saves stay where they are; if
-the new version changes the shader translation, the installation runs again on its own.
+Replace `operation-darkness-nx.nro` with the new one, and keep everything else. Your game files, saves and settings stay
+where they are, and the Home menu icon still works.
+
+On the first launch after updating from 1.0.0, the console checks the game files and prepares the shaders once more, as
+on a first installation.
 
 ## Controls
 
-The A, B, X and Y buttons follow their letters, like Switch games, not their positions on the Xbox 360 controller.
-The in-game prompts still show the Xbox 360 icons. The player's name is typed with the Switch keyboard.
+The A, B, X and Y buttons follow their letters, like in Switch games, not their positions on the Xbox 360 controller. The
+menus and the tutorials show the Switch buttons. The player's name is typed with the Switch keyboard.
+
+Any controller connected to the console plays the game.
+
+Hold **A + B + X + Y + L + R** to open the settings menu over the game.
 
 ## Settings
 
-The optional `opdarkness.toml` next to `operation-darkness-nx.nro` overrides the built-in settings. You don't need to
-change anything to play.
+You don't need to change anything to play. The settings menu (see above) has the graphics and the controls. They are saved in
+`opdarkness.toml`, next to `operation-darkness-nx.nro`, which you can also edit on a computer. Delete the file to get the
+original settings back.
 
-The resolution follows the load: 720p when the console keeps up, down to 540p (and lower in the heaviest scenes) to
-keep the game smooth. In handheld mode the port asks the system for the official 460.8 MHz GPU profile, which is not
-an overclock; during loading screens it uses the system's official CPU boost mode, like the console's own games.
-Overclocking (for example with sys-clk) is your choice and is not required. If you do overclock, raise the **CPU**:
-in battle the game is mostly limited by its drawing thread.
+The picture is drawn at 720p, and the resolution goes down in steps while the console does not keep up, so that the game
+stays smooth.
+
+In handheld mode the port asks the system for the official 460.8 MHz GPU profile, which is not an overclock. During loading
+screens it uses the system's own CPU boost mode, like the console's own games. Overclocking is your choice and is not needed.
 
 ## Known issues
 
-- The button icons are the Xbox 360 ones.
-- Docked (TV) mode has not been tested yet: the port was played in handheld mode only.
-- A brief stutter, or an object missing for a moment, the first time a shader built by the game is needed (see
-  above).
+- Docked (TV) mode has not been tested: the port was played in handheld mode only.
+- The first time a new effect appears, something can be missing on screen for a fraction of a second. The most common
+  ones are prepared during the installation.
 
 ## Reporting a problem
 
-Please give the version of the port and, after a crash, the files of `sdmc:/switch/operation-darkness-nx/logs/`.
+- **A message about the game files at the start** names the files that are missing or different. Copy them to the SD card
+  again; if the message comes back, extract them again from your disc image.
+- **Something else?** Open an issue with what happened and where in the game, the version of the port, your console's
+  model, and the newest file of `sdmc:/switch/operation-darkness-nx/logs/`. If the game closed, add
+  `logs/rex/rex_crash.log` if it is there. Please never attach game files.
 
 ## Building from source
 
-The build follows the Switch ports of ChanseyIsTheBest and is not a one-command build. You need:
+The build runs on Linux and is not a one-command build. This repository holds the whole source: the application (`app/`),
+the ReXGlue SDK with its Switch layer and the code generator (`sdk/`), the shader translator (`shaders/`) and the tools
+(`tools/`). You also need:
 
-- **[sa2-nx](https://github.com/ChanseyIsTheBest/sa2-nx)** in `~/workspace/sa2-nx` at commit `fdd6f14`, with
-  [`patches/sa2-nx-sdk.patch`](patches/sa2-nx-sdk.patch) applied to it and `patches/glslang-verrou.patch` to
-  `sdk/thirdparty/glslang` (see [`patches/README.md`](patches/README.md)): its ReXGlue SDK fork, code generator and
-  Switch toolchain.
-- reNut's renderer as sa2-nx carries it (sa2-nx commit `adf3a4e`): `tools/import_renut_sa2.sh adf3a4e` copies its
-  third-party code (plume with its deko3d back end, XenosRecomp, uam, Dear ImGui) into `out/renut-tiers/`; the
-  renderer itself, with this port's changes, is in `src/renut_engine/`.
-- [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) (tag `vulkan-sdk-1.4.304.0`) and
-  [rpmalloc](https://github.com/mjansson/rpmalloc) 1.4.5, in `~/workspace/_tools/`.
-- **Docker** with the `devkitpro/devkita64` image, and clang 20, CMake, Ninja and Python 3 on the host.
-- **Your own game files** in `assets/` (`tools/extract_xiso.py`): the recompiled game code is generated on your
-  machine from your `default.xex` and never distributed.
+- **clang 20**, CMake, Ninja, Python 3 with `xxhash` and the `zstd` command;
+- **Docker**, with the `devkitpro/devkita64` image;
+- [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) (tag `vulkan-sdk-1.4.304.0`) and the Linux release of
+  [DXC](https://github.com/microsoft/DirectXShaderCompiler) (1.8.2505.1), in `~/workspace/_tools/`, and the Vulkan
+  headers ([`tools/linux/env.sh`](tools/linux/env.sh) has the paths, all of them can be changed);
+- **your own game files**, extracted with `tools/extract_xiso.py`, in the folder `OD_JEU` names. The recompiled game code is
+  generated on your computer from your `default.xex`, and is never distributed.
 
-Then generate the code (`rexglue codegen opdarkness_manifest.toml` with the generator built from sa2-nx, then
-`tools/apres_codegen.py`), build the PC version once with `-DOD_RENUT=ON` (it provides the renderer's internal
-shaders to the Switch build), and build the `.nro` with `tools/switch/compiler.sh` and
-`CMAKE_OPTS="-DOD_RENUT=ON -DOD_RENUT_SANS_DONNEES=ON -DOD_SWITCH_LTO=ON"`. The release build also uses a
-profile-guided optimization profile from play sessions (`OD_PGO`, see `CMakeLists.txt`). The development notes
-(`CLAUDE.md` and `docs/`, in French) describe each step and tool in detail.
+Then, in this order:
+
+```sh
+tools/linux/setup_tools.sh      # the code generator and the shader tools, once
+tools/linux/codegen.sh          # the game's code, from your default.xex
+tools/linux/build_switch.sh --reconfigurer -DBANJO_RENUT_RELEASE_SHADERS=ON
+```
+
+The `.nro` is `app/out/switch/renut.nro`. The one of the releases is also built with link-time optimization and with a
+profile recorded while playing (`-DBANJO_SWITCH_LTO=ON -DBANJO_PGO=use`, see
+[docs/building.md](docs/building.md) and [`tools/linux/pgo_fusion.sh`](tools/linux/pgo_fusion.sh)). The profile comes from
+the game, so it is not in this repository: a build without it plays the same, only a little slower.
+
+This port is made from [renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base), whose
+documentation is in `docs/`. What belongs to Operation Darkness is in `app/src/opdarkness/`, `app/renut_config.toml`,
+`app/opdarkness_switch_defaults.toml` and `tools/linux/`; [docs/ultimate-sync.md](docs/ultimate-sync.md) (in French) lists
+every difference with the base.
 
 ## Acknowledgements
 
@@ -125,27 +147,25 @@ This port would not exist without the work of these projects and their developer
 
 **The foundations of the port**
 
-- [sa2-nx](https://github.com/ChanseyIsTheBest/sa2-nx) by ChanseyIsTheBest: its porting guide, its ReXGlue SDK fork
-  with the Switch layer, its code generator improvements and tools, and the reNut renderer as it carries it.
+- [renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base) by ChanseyIsTheBest: the base this
+  port is made from, with the fixes and optimizations of all the ports listed in its documentation, and the
+  ports it grew from, [sa2-nx](https://github.com/ChanseyIsTheBest/sa2-nx),
+  [renut-nx](https://github.com/ChanseyIsTheBest/renut-nx) and [rr6-nx](https://github.com/ChanseyIsTheBest/rr6-nx).
 - [reNut](https://github.com/masterspike52/reNut) by masterspike52: the Direct3D-level renderer the game is drawn
   with.
-- [renut-nx](https://github.com/ChanseyIsTheBest/renut-nx),
-  [renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base) and
-  [rr6-nx](https://github.com/ChanseyIsTheBest/rr6-nx) by ChanseyIsTheBest: the documented optimizations of the
-  renderer, of the deko3d shader translation and of the recompiled code that this port took up (localized copies of
-  hot functions, four-core mode, snapshot deltas, critical sections, shader passes and more).
 - [NFSMW-NX](https://github.com/StevensND/nfsmw-nx) by StevensND: the Switch layer and toolchain the ports above
-  build on, and its deko3d shader path through SPIRV-Cross.
-- [masseffect-nx](https://github.com/nebadasSwifty/masseffect-nx) by NebadasSwifty: the native renderer and CPU
-  enhancement framework sa2-nx started from.
+  build on, and the deko3d shader path through SPIRV-Cross.
+- [masseffect-nx](https://github.com/nebadasSwifty/masseffect-nx) by NebadasSwifty: the structure of the application and
+  the CPU enhancement framework.
+- masagrator: the packed program file, and the idea of drawing without a separate render thread.
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) by Tom Clay and
   [Xenia](https://github.com/xenia-project/xenia) by Ben Vanik and the Xenia contributors: the static recompiler,
   the Xbox 360 runtime and the research behind them.
 - [plume](https://github.com/renderbag/plume) by renderbag, with the deko3d back end of the ports above;
   [XenosRecomp](https://github.com/hedge-dev/XenosRecomp) by hedge-dev; [uam](https://github.com/devkitPro/uam) by
   fincs: the graphics layer, the Xenos shader translator and the deko3d shader compiler.
-- [torchlight-nx](https://github.com/liartes/torchlight-nx): the method, tools and project layout this port
-  started from.
+- [torchlight-nx](https://github.com/liartes/torchlight-nx) and [ds2-nx](https://github.com/liartes/ds2-nx): the method, the
+  first-launch screens and the Switch button pictures.
 
 **Switch homebrew**
 
@@ -158,8 +178,7 @@ This port would not exist without the work of these projects and their developer
 
 - [glslang](https://github.com/KhronosGroup/glslang), [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools)
   and [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross): the game's shaders translated on the console.
-- [rpmalloc](https://github.com/mjansson/rpmalloc): the memory allocator of the shader translation threads.
-- [Dear ImGui](https://github.com/ocornut/imgui): the installation screen.
+- [Dear ImGui](https://github.com/ocornut/imgui): the first-launch screens and the settings menu.
 - [FFmpeg](https://github.com/FFmpeg/FFmpeg) and [libmspack](https://github.com/kyz/libmspack): audio
   decoding and decompression in the runtime.
 - [fmt](https://github.com/fmtlib/fmt), [spdlog](https://github.com/gabime/spdlog),
@@ -177,6 +196,5 @@ their own legally obtained copy, whose files they copy to their own console. The
 art, which belongs to its owner. Running homebrew requires custom firmware, which violates Nintendo's terms of
 service and can get a console banned: your call.
 
-Source code is provided under the GPL-3.0 License (see [LICENSE](LICENSE)). The changes to other projects in
-`patches/` are under the licenses of those projects, and the code taken from them under theirs (see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+Source code is provided under the GPL-3.0 License (see [LICENSE](LICENSE)), except for the parts that keep their own
+license (`sdk/`: BSD-3-Clause, `shaders/`: MIT, and the others in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

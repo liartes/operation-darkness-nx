@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
-"""fmadds / fmsubs / fnmadds / fnmsubs arrondis une seule fois, comme le Xenon (repris de renut_nx_ultimate_base, port 96
-de blur-nx, tools/fma_single.py ; adapté : macros ajoutées à la fin de opdarkness_pch.h).
+"""blur-nx (2026-11-12, the user: "Please do the fmadds change"): the single-precision fused multiply-adds rounded once,
+as the Xenon rounds them.
 
-Le générateur écrit ces instructions en
-    X.f64 = double(float(std::fma(A.f64, B.f64, C.f64)));        (fmsubs : -C.f64 ; fnmadds / fnmsubs : -std::fma)
-soit une fma en double arrondie de nouveau en simple : deux arrondis là où le Xenon n'arrondit qu'une fois le résultat
-exact (un ulp d'écart dans de rares cas, environ une opération sur quelques centaines de millions au hasard), et toute
-chaîne en simple précision gardée dans des registres doubles (un fcvt avant, deux après chacune). Ce script écrit
-    X.f64 = REX_FMADDS(A.f64, B.f64, C.f64);                      (fnmadds / fnmsubs : (-REX_FMADDS(...)))
-REX_FMADDS = rex::ppc::FmaddsSingle (SDK, rex/ppc/fma_single.h) : une fmaf quand les trois entrées sont des flottants
-exacts (le résultat du Xenon), la forme double sinon ; le compilateur supprime le test quand il voit d'où viennent les
-entrées. La négation commute avec l'arrondi. REX_FMADDS_DOUBLE_ROUNDING (à la compilation) rend les formes doubles.
+The generator writes fmadds / fmsubs / fnmadds / fnmsubs as
+    X.f64 = double(float(std::fma(A.f64, B.f64, C.f64)));        (fmsubs: -C.f64; fnmadds / fnmsubs: -std::fma)
+a double fused multiply-add rounded again to single: two roundings, where the Xenon rounds the exact result once. This
+step writes them as
+    X.f64 = REX_FMADDS(A.f64, B.f64, C.f64);                      (fnmadds / fnmsubs: (-REX_FMADDS(...)))
+with REX_FMADDS = rex::ppc::FmaddsSingle (sdk/include/rex/ppc/fma_single.h): one single-precision fused multiply-add
+when the three inputs are floats (the Xenon's result exactly), the double form otherwise. Negating the result commutes
+with the rounding, so the negated forms keep their bits. tools/single_floats.py (sasrt-nx) does the same for the plain
+operations, where the two roundings never differ; the fused ones differ in rare cases (about one operation in a few
+hundred million for random inputs, by one unit in the last place), so this one is a choice, the user's (2026-11-12).
+REX_FMADDS_DOUBLE_ROUNDING (CMake BLUR_FMADDS_SINGLE=OFF) gives the double forms back.
 
-Avant les copies localisées et en masse (tools/apres_codegen.py), qui en héritent. Sans effet sur des fichiers déjà traités.
-  python3 tools/fma_single.py [dossier du code généré] [--check]
+The statements stay where they are (the flush mode at each is the generator's: the scalar FPU's). Run before the machine
+copies (tools/localize_native.py), so a copy and the original statements the guard compares it with have the same form;
+the hand-written natives that emulate these instructions use REX_FMADDS too. Idempotent.
+  python tools/fma_single.py --gen app/generated [--check]
 """
+import argparse
 import glob
 import os
 import re
@@ -23,12 +28,13 @@ import sys
 OPERAND = r'(-?[A-Za-z_][\w.]*)'
 FORM = re.compile(r'double\(float\((-?)std::fma\(' + OPERAND + r', ' + OPERAND + r', ' + OPERAND + r'\)\)\)')
 
-MARKER = '// opdarkness (tools/fma_single.py) : fmadds et apparentés arrondis une fois (renut_nx_ultimate_base, port 96)'
+MARKER = '// blur-nx ports: the single-precision fused multiply-adds rounded once (tools/fma_single.py)'
 MACROS = MARKER + '''
 #ifndef REX_FMADDS
 #include <rex/ppc/fma_single.h>
 #define REX_FMADDS(a, b, c) rex::ppc::FmaddsSingle((a), (b), (c))
 #endif  // REX_FMADDS
+// (end of the macros of tools/fma_single.py)
 '''
 
 
@@ -44,29 +50,35 @@ def rewrite(text):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    check = '--check' in sys.argv
-    gen = args[0] if args else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                            'generated', 'default')
-    if os.environ.get('OD_FMA_SINGLE_OFF'):
-        print('fma_single : coupé (OD_FMA_SINGLE_OFF)')
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--gen', required=True, help='generated folder (*_recomp.N.cpp and *_pch.h)')
+    ap.add_argument('--check', action='store_true', help='count only, write nothing')
+    a = ap.parse_args()
+    if os.environ.get('BLUR_FMA_SINGLE_OFF'):
+        print('fma_single: off (BLUR_FMA_SINGLE_OFF)')
         return 0
     total = files = 0
-    for path in sorted(glob.glob(os.path.join(gen, '*_recomp.*.cpp'))):
+    for path in sorted(glob.glob(os.path.join(a.gen, '*_recomp.*.cpp'))):
         text = open(path, encoding='utf-8').read()
         new, n = rewrite(text)
         if n:
             total += n
             files += 1
-            if not check:
+            if not a.check:
                 open(path, 'w', encoding='utf-8', newline='\n').write(new)
-    if not check:
-        pch = os.path.join(gen, 'opdarkness_pch.h')
-        text = open(pch, encoding='utf-8').read()
+    if not a.check:
+        pchs = glob.glob(os.path.join(a.gen, '*_pch.h'))
+        if len(pchs) != 1:
+            sys.exit('ERROR (post-codegen patch): fma_single: no single *_pch.h in %s' % a.gen)
+        text = open(pchs[0], encoding='utf-8').read()
         if MARKER not in text:
-            open(pch, 'w', encoding='utf-8', newline='\n').write(text.rstrip('\n') + '\n' + MACROS)
-    print('fma_single%s : %d multiplications-additions en simple arrondies une fois (%d fichiers)' % (
-        ' (comptage seul)' if check else '', total, files))
+            anchor = '// rexglue ports: vcfsx / vcfux with a scale as one fixed-point conversion (tools/vec_cvt_fixed.py)'
+            if anchor not in text:
+                sys.exit('ERROR (post-codegen patch): fma_single: the vec_cvt_fixed macros are not in %s' % pchs[0])
+            text = text.replace(anchor, MACROS + anchor, 1)
+            open(pchs[0], 'w', encoding='utf-8', newline='\n').write(text)
+    print('fma_single%s: %d single-precision fused multiply-adds rounded once (%d files)' % (
+        ' (check only)' if a.check else '', total, files))
     return 0
 
 

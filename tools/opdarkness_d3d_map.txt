@@ -1,0 +1,363 @@
+# Accroches Direct3D : Beautiful Katamari (XDK 2.0.5632, la base) -> Operation Darkness (XDK 2.0.6534). Lue par
+# tools/opdarkness_d3d_remap.py. « signature du XDK 6534 » : tools/xdk_sigmatch.py find avec tools/xdk_2.0.6534_renut_sigs.json, trouvée une
+# seule fois. Les 222 accroches d'états concordent aussi avec les tables du jeu (0x82940830, 0x82940CF0), indice par indice.
+824E0590 82346058 D3DDevice_InsertCallback signature du XDK 6534
+824D01C8 82349970 D3DDevice_AddRef signature du XDK 6534
+824D0430 82349BE0 D3DDevice_AcquireThreadOwnership écrit GetCurrentThreadId à +10888
+824D0470 82349C20 D3DDevice_ReleaseThreadOwnership eieio, 0 à +10888
+824E6410 82347190 D3DDevice_GetDeviceCaps signature du XDK 6534
+82641498 -        D3DDevice_GetDisplayMode absente ici, ou laissée au jeu comme dans la base
+8225D1D0 -        D3DDevice_BlockOnFence absente ici, ou laissée au jeu comme dans la base
+824E89E8 8234A120 D3D_SynchronizeToPresentationInterval signature du XDK 6534
+8263D4B8 -        D3DResource_GetDevice absente ici, ou laissée au jeu comme dans la base
+82BC8078 -        D3D_IsFusion absente ici, ou laissée au jeu comme dans la base
+824DE218 8233A3E8 D3DDevice_SetGammaRamp 8234F028 (InitializePresentationParameters) : première des deux, formats autres que 7 et 0x36
+824DE2F8 8233A4C8 D3DDevice_SetPWLGamma 8234F028 : la seconde, formats 7 et 0x36
+824D0598 82349D40 Direct3D_CreateDevice signature du XDK 6534
+824D0368 82349B08 D3DDevice_Release signature du XDK 6534
+824ED278 8234EBA8 D3D_XenonGpu_Initialize signature du XDK 6534
+824E11A0 8234EDC0 D3D_InitializeApiState signature du XDK 6534
+824E1408 8234F028 D3D_InitializePresentationParameters signature du XDK 6534
+824E1B50 8234F7C8 D3D_CDevice_Uninitialize signature du XDK 6534
+824E0298 82345D60 D3D_CDevice_KickOff signature du XDK 6534
+824E0110 82345BD8 D3D_CDevice_KickOffSegment signature du XDK 6534
+824E04B0 82345F78 D3D_CDevice_BeginRingBig signature du XDK 6534
+8255A200 -        D3D_CDevice_BeginRingManual même corps (lwz r3,48(r3)) que deux petites fonctions du jeu, 823D0A08 et 82572A10 ; rien à changer sur le device
+824DF3F0 82344EC8 D3D_RingBufferDeviceAllocate signature du XDK 6534
+821FC318 823450D0 D3D_CDevice_AllocateInlineData signature du XDK 6534
+824E05E8 823460B0 D3DDevice_SetRingBufferParameters signature du XDK 6534
+824E8E90 8234A5C8 D3DDevice_Swap signature du XDK 6534
+82640818 -        D3DDevice_BeginCommandBuffer absente ici, ou laissée au jeu comme dans la base
+82640DE8 -        D3DDevice_EndCommandBuffer absente ici, ou laissée au jeu comme dans la base
+821F1A78 -        D3DDevice_RunCommandBuffer absente ici, ou laissée au jeu comme dans la base
+824DFC48 82345720 D3D_CDevice_BlockOnFence signature du XDK 6534
+824D0290 82349A30 D3D_CBlocker_Check signature du XDK 6534
+824E03D0 82345E98 D3DDevice_IsFencePending signature du XDK 6534
+824D9D08 826BE2D0 D3DDevice_DrawVertices signature du XDK 6534
+824DA0F0 826BE6B8 D3DDevice_DrawIndexedVertices signature du XDK 6534
+824DA9C0 826BEF88 D3DDevice_DrawIndexedTessellatedVertices à côté de DrawIndexedVertices 826BE6B8, bits de tessellation 10612 ; appelée par 82537E18
+824DA548 826BEB10 D3DDevice_DrawTessellatedVertices à côté de DrawVertices 826BE2D0 ; appelée par 82537C30
+824D9758 826BDCB8 D3DDevice_DrawVerticesUP signature du XDK 6534
+8263F2B8 826BE230 D3DDevice_DrawIndexedVerticesUP BeginIndexedVertices + deux copies ; appelée par 824F1088 ; accroche de la 1.0.0
+824D92B8 826BD808 D3DDevice_BeginVertices signature du XDK 6534
+824D97B8 826BDD00 D3DDevice_BeginIndexedVertices indices en r10, sommets sur la pile, range la fin d'anneau à +13444 ; appelée par 82537E18
+824F3248 82358A38 D3DDevice_ClearF signature du XDK 6534
+824F3370 82358B60 D3DDevice_Clear signature du XDK 6534
+824F12B8 823569F0 D3DDevice_Resolve signature du XDK 6534
+82246798 -        D3DDevice_BeginTiling forme de Banjo (la bonne : 824EFBC8)
+821E17C0 -        D3DDevice_EndTiling forme de Banjo (la bonne : 824F0150)
+824EFBC8 8234FA78 D3DDevice_BeginTiling signature du XDK 6534 (BeginTiling)
+824F0150 8234FF10 D3DDevice_EndTiling signature du XDK 6534 (EndTiling)
+824F0610 823503D0 D3DDevice_BeginZPass état de tuiles 1, prédication 1 puis 2 et effacements ; appelée par 825380B8
+824F0958 82350718 D3DDevice_EndZPass fin de la passe Z : segments fermés, ciseaux et prédication remis ; appelée par 82538108
+82237FE8 -        D3DDevice_BeginExport absente ici, ou laissée au jeu comme dans la base
+82237D80 -        D3DDevice_EndExport absente ici, ou laissée au jeu comme dans la base
+824E9428 8234AB60 D3DDevice_Present SynchronizeToPresentationInterval, Resolve, KickOff, puis Swap
+824D4930 8233FCD8 D3DDevice_SetVertexShader signature du XDK 6534
+824D4630 8233F9D8 D3DDevice_SetPixelShader signature du XDK 6534
+824D23F8 8233D7D0 D3DDevice_CreateSurface signature du XDK 6534
+824DB028 8233B160 D3DResource_Destroy signature du XDK 6534
+824DB448 8233B580 D3D_UnlockResource signature du XDK 6534
+824DB7B0 8233B8F0 D3DVertexBuffer_Unlock signature du XDK 6534
+824D0700 8233BAC8 D3DSurface_UnlockRect signature du XDK 6534
+824DB210 8233B348 D3D_LockResource signature du XDK 6534
+824DB760 8233B8A0 D3DVertexBuffer_Lock signature du XDK 6534
+824DB870 8233B9B0 D3DIndexBuffer_Lock signature du XDK 6534
+824D1918 8233CCE0 D3D_LockSurface signature du XDK 6534
+824D19E0 8233CDA8 D3D_Lock2DSurface signature du XDK 6534
+824D1A70 8233CE38 D3D_Lock3DSurface signature du XDK 6534
+8263E958 -        D3DArrayTexture_LockRect absente ici, ou laissée au jeu comme dans la base
+824D2148 8233D510 D3DLineTexture_LockRect la seule des deux dans Direct3D (82399320 appelle le noyau)
+824D25B8 8233D990 D3DSurface_LockRect signature du XDK 6534
+824D2620 8233D9F8 D3DVolume_LockBox signature du XDK 6534
+8263EA48 -        D3D_Lock3DSurface_Thunk absente ici, ou laissée au jeu comme dans la base
+824DB550 8233B690 D3DResource_AddRef signature du XDK 6534
+824DB5C8 8233B708 D3DResource_Release signature du XDK 6534
+824DAF98 8233B0D0 D3DResource_GetType signature du XDK 6534
+824D2520 8233D8F8 D3DSurface_GetDesc signature du XDK 6534
+824D25D8 8233D9B0 D3DVolume_GetDesc signature du XDK 6534
+824D1258 8233C620 D3D_Get2DSurfaceDesc signature du XDK 6534
+8263E970 -        D3D_Get2DSurfaceDesc_Thunk absente ici, ou laissée au jeu comme dans la base
+824D1358 8233C720 D3D_Get3DSurfaceDesc signature du XDK 6534
+8263E978 -        D3D_Get3DSurfaceDesc_Thunk absente ici, ou laissée au jeu comme dans la base
+824D0E90 8233C258 D3D_GetLevelLayout signature du XDK 6534
+824D1458 8233C820 D3D_GetSubresourceLayout signature du XDK 6534
+824D2080 8233D448 D3DBaseTexture_GetLevelCount signature du XDK 6534
+8263E960 -        D3DArrayTexture_GetArraySize absente ici, ou laissée au jeu comme dans la base
+824D06E8 8233BAA0 D3DArrayTexture_UnlockRect signature du XDK 6534
+824DB8B8 8233B9F8 D3DConstantBuffer_Unlock signature du XDK 6534
+824D2090 8233D458 D3DTexture_GetSurfaceLevel signature du XDK 6534
+824D2160 8233D528 D3DCubeTexture_GetCubeMapSurface signature du XDK 6534
+824D2228 8233D5F0 D3DVolumeTexture_GetVolumeLevel signature du XDK 6534
+824DB698 8233B7D8 D3DDevice_CreateVertexBuffer signature du XDK 6534
+824DB7C0 8233B900 D3DDevice_CreateIndexBuffer signature du XDK 6534
+824D22D8 8233D6B0 D3DDevice_CreateTexture signature du XDK 6534
+824D1B18 8233CEE0 D3D_SetTextureHeader signature du XDK 6534
+824D09C8 8233BD90 D3D_FindTextureSize signature du XDK 6534
+824D0820 8233BBE8 D3D_GetMaxMipLevels signature du XDK 6534
+824D0650 8233BA08 D3D_GetTextureDimensions signature du XDK 6534
+8263DCA8 -        D3D_GetGpuTextureDimensions absente ici, ou laissée au jeu comme dans la base
+824D0788 8233BB50 D3D_BlockSizeOfGpuFormat signature du XDK 6534
+824D08A8 8233BC70 D3D_AlignTextureDimensions signature du XDK 6534
+824D0D38 8233C100 D3D_GetMipTailLevelOffsetCoords signature du XDK 6534
+824D6120 823415A8 D3DDevice_CreateVertexShader signature du XDK 6534
+824D6010 82341498 D3DDevice_CreatePixelShader signature du XDK 6534
+824D4C50 8233FFF8 D3DDevice_CreateVertexDeclaration signature du XDK 6534
+8263FBD0 -        D3DVertexShader_Bind absente ici, ou laissée au jeu comme dans la base
+824D4838 8233FBE0 XGRegisterVertexShader signature du XDK 6534
+826375A0 -        XGRegisterPixelShader absente ici, ou laissée au jeu comme dans la base
+824DC2F8 823383F0 D3DDevice_SetRenderState_ZEnable signature du XDK 6534
+824DC368 82338460 D3DDevice_SetRenderState_ZFunc signature du XDK 6534
+824DC338 82338430 D3DDevice_SetRenderState_ZWriteEnable signature du XDK 6534
+824DBBD8 82337CD0 D3DDevice_SetRenderState_FillMode signature du XDK 6534
+824DBBA8 82337CA0 D3DDevice_SetRenderState_CullMode signature du XDK 6534
+824DBC40 82337D38 D3DDevice_SetRenderState_AlphaBlendEnable signature du XDK 6534
+824DBFD0 823380C8 D3DDevice_SetRenderState_SeparateAlphaBlendEnable signature du XDK 6534
+824DC100 823381F8 D3DDevice_SetRenderState_BlendFactor signature du XDK 6534
+824DBD60 82337E58 D3DDevice_SetRenderState_SrcBlend signature du XDK 6534
+824DBDF0 82337EE8 D3DDevice_SetRenderState_DestBlend signature du XDK 6534
+824DBCD0 82337DC8 D3DDevice_SetRenderState_BlendOp signature du XDK 6534
+824DBEF0 82337FE8 D3DDevice_SetRenderState_SrcBlendAlpha signature du XDK 6534
+824DBF60 82338058 D3DDevice_SetRenderState_DestBlendAlpha signature du XDK 6534
+824DBE80 82337F78 D3DDevice_SetRenderState_BlendOpAlpha signature du XDK 6534
+824DBC08 82337D00 D3DDevice_SetRenderState_AlphaTestEnable signature du XDK 6534
+824DC068 82338160 D3DDevice_SetRenderState_AlphaRef signature du XDK 6534
+824DC0D0 823381C8 D3DDevice_SetRenderState_AlphaFunc signature du XDK 6534
+824DC3A0 82338498 D3DDevice_SetRenderState_StencilEnable signature du XDK 6534
+824DC3E0 823384D8 D3DDevice_SetRenderState_TwoSidedStencilMode signature du XDK 6534
+824DC448 82338540 D3DDevice_SetRenderState_StencilFail signature du XDK 6534
+824DC480 82338578 D3DDevice_SetRenderState_StencilZFail signature du XDK 6534
+824DC4B8 823385B0 D3DDevice_SetRenderState_StencilPass signature du XDK 6534
+824DC418 82338510 D3DDevice_SetRenderState_StencilFunc signature du XDK 6534
+824DC5B8 823386B0 D3DDevice_SetRenderState_StencilRef signature du XDK 6534
+824DC5D8 823386D0 D3DDevice_SetRenderState_StencilMask signature du XDK 6534
+824DC5F8 823386F0 D3DDevice_SetRenderState_StencilWriteMask signature du XDK 6534
+824DC518 82338610 D3DDevice_SetRenderState_CCWStencilFail signature du XDK 6534
+824DC550 82338648 D3DDevice_SetRenderState_CCWStencilZFail signature du XDK 6534
+824DC588 82338680 D3DDevice_SetRenderState_CCWStencilPass signature du XDK 6534
+824DC4E8 823385E0 D3DDevice_SetRenderState_CCWStencilFunc signature du XDK 6534
+824DC618 82338710 D3DDevice_SetRenderState_CCWStencilRef signature du XDK 6534
+824DC638 82338730 D3DDevice_SetRenderState_CCWStencilMask signature du XDK 6534
+824DC658 82338750 D3DDevice_SetRenderState_CCWStencilWriteMask signature du XDK 6534
+824DC678 82338770 D3DDevice_SetRenderState_ClipPlaneEnable signature du XDK 6534
+824DC9A0 82338A98 D3DDevice_SetRenderState_PointSize signature du XDK 6534
+824DCA00 82338AF8 D3DDevice_SetRenderState_PointSizeMin signature du XDK 6534
+824DC990 82338A88 D3DDevice_SetRenderState_PointSpriteEnable signature du XDK 6534
+824DCA58 82338B50 D3DDevice_SetRenderState_PointSizeMax signature du XDK 6534
+824DC840 82338938 D3DDevice_SetRenderState_MultiSampleAntiAlias signature du XDK 6534
+824DC870 82338968 D3DDevice_SetRenderState_MultiSampleMask signature du XDK 6534
+824DE720 8233A940 D3DDevice_SetRenderState_ScissorTestEnable signature du XDK 6534
+824DC6D0 823387C8 D3DDevice_SetRenderState_SlopeScaleDepthBias signature du XDK 6534
+824DC798 82338890 D3DDevice_SetRenderState_DepthBias signature du XDK 6534
+824DC890 82338988 D3DDevice_SetRenderState_ColorWriteEnable signature du XDK 6534
+824DC8D0 823389C8 D3DDevice_SetRenderState_ColorWriteEnable1 signature du XDK 6534
+824DC910 82338A08 D3DDevice_SetRenderState_ColorWriteEnable2 signature du XDK 6534
+824DC950 82338A48 D3DDevice_SetRenderState_ColorWriteEnable3 signature du XDK 6534
+824DD190 82339288 D3DDevice_SetRenderState_TessellationMode signature du XDK 6534
+824DD120 82339218 D3DDevice_SetRenderState_MinTessellationLevel signature du XDK 6534
+824DD158 82339250 D3DDevice_SetRenderState_MaxTessellationLevel signature du XDK 6534
+824DCAB0 82338BA8 D3DDevice_SetRenderState_Wrap0 signature du XDK 6534
+824DCAD0 82338BC8 D3DDevice_SetRenderState_Wrap1 signature du XDK 6534
+824DCAF8 82338BF0 D3DDevice_SetRenderState_Wrap2 signature du XDK 6534
+824DCB20 82338C18 D3DDevice_SetRenderState_Wrap3 signature du XDK 6534
+824DCB48 82338C40 D3DDevice_SetRenderState_Wrap4 signature du XDK 6534
+824DCB70 82338C68 D3DDevice_SetRenderState_Wrap5 signature du XDK 6534
+824DCB98 82338C90 D3DDevice_SetRenderState_Wrap6 signature du XDK 6534
+824DCBC0 82338CB8 D3DDevice_SetRenderState_Wrap7 signature du XDK 6534
+824DCBE0 82338CD8 D3DDevice_SetRenderState_Wrap8 signature du XDK 6534
+824DCC00 82338CF8 D3DDevice_SetRenderState_Wrap9 signature du XDK 6534
+824DCC28 82338D20 D3DDevice_SetRenderState_Wrap10 signature du XDK 6534
+824DCC50 82338D48 D3DDevice_SetRenderState_Wrap11 signature du XDK 6534
+824DCC78 82338D70 D3DDevice_SetRenderState_Wrap12 signature du XDK 6534
+824DCCA0 82338D98 D3DDevice_SetRenderState_Wrap13 signature du XDK 6534
+824DCCC8 82338DC0 D3DDevice_SetRenderState_Wrap14 signature du XDK 6534
+824DCCF0 82338DE8 D3DDevice_SetRenderState_Wrap15 signature du XDK 6534
+824DCE10 82338F08 D3DDevice_SetRenderState_ViewportEnable signature du XDK 6534
+824DCE60 82338F58 D3DDevice_SetRenderState_HighPrecisionBlendEnable signature du XDK 6534
+824DCF10 82339008 D3DDevice_SetRenderState_HighPrecisionBlendEnable1 signature du XDK 6534
+824DCFC0 823390B8 D3DDevice_SetRenderState_HighPrecisionBlendEnable2 signature du XDK 6534
+824DD070 82339168 D3DDevice_SetRenderState_HighPrecisionBlendEnable3 signature du XDK 6534
+824DD1C8 823392C0 D3DDevice_SetRenderState_HalfPixelOffset signature du XDK 6534
+824DD200 823392F8 D3DDevice_SetRenderState_PrimitiveResetEnable signature du XDK 6534
+824DD230 82339328 D3DDevice_SetRenderState_PrimitiveResetIndex signature du XDK 6534
+824DD258 82339350 D3DDevice_SetRenderState_AlphaToMaskEnable signature du XDK 6534
+824DD288 82339380 D3DDevice_SetRenderState_AlphaToMaskOffsets signature du XDK 6534
+824DD2C0 823393B8 D3DDevice_SetRenderState_GuardBand_X signature du XDK 6534
+824DD2F0 823393E8 D3DDevice_SetRenderState_GuardBand_Y signature du XDK 6534
+824DD320 82339418 D3DDevice_SetRenderState_DiscardBand_X signature du XDK 6534
+824DD348 82339440 D3DDevice_SetRenderState_DiscardBand_Y signature du XDK 6534
+824DD410 82339508 D3DDevice_SetRenderState_HiStencilEnable signature du XDK 6534
+824DD440 82339538 D3DDevice_SetRenderState_HiStencilWriteEnable signature du XDK 6534
+824DD470 82339568 D3DDevice_SetRenderState_HiStencilFunc signature du XDK 6534
+824DD4A0 82339598 D3DDevice_SetRenderState_HiStencilRef signature du XDK 6534
+824DD4C0 823395B8 D3DDevice_SetRenderState_PresentInterval signature du XDK 6534
+824DD4D0 823395C8 D3DDevice_SetRenderState_PresentImmediateThreshold signature du XDK 6534
+824DD378 82339470 D3DDevice_SetRenderState_HiZEnable signature du XDK 6534
+824DD3A8 823394A0 D3DDevice_SetRenderState_HiZWriteEnable signature du XDK 6534
+824DC220 82338318 D3DDevice_SetRenderState_LastPixel signature du XDK 6534
+824DC258 82338350 D3DDevice_SetRenderState_LineWidth signature du XDK 6534
+824DC2C8 823383C0 D3DDevice_SetRenderState_Buffer2Frames signature du XDK 6534
+824DDC30 82339D28 D3DDevice_SetSamplerState_AddressU signature du XDK 6534
+824DDC80 82339D78 D3DDevice_SetSamplerState_AddressV signature du XDK 6534
+824DDCD0 82339DC8 D3DDevice_SetSamplerState_AddressW signature du XDK 6534
+824DDBC0 82339CB8 D3DDevice_SetSamplerState_BorderColor signature du XDK 6534
+824DD680 82339778 D3DDevice_SetSamplerState_MagFilter signature du XDK 6534
+824DD4F0 823395E8 D3DDevice_SetSamplerState_MinFilter signature du XDK 6534
+824DD810 82339908 D3DDevice_SetSamplerState_MipFilter signature du XDK 6534
+824DDA20 82339B18 D3DDevice_SetSamplerState_MipMapLodBias signature du XDK 6534
+824DDAC0 82339BB8 D3DDevice_SetSamplerState_MaxMipLevel signature du XDK 6534
+824DD900 823399F8 D3DDevice_SetSamplerState_MaxAnisotropy signature du XDK 6534
+824DD778 82339870 D3DDevice_SetSamplerState_MagFilterZ signature du XDK 6534
+824DD5E8 823396E0 D3DDevice_SetSamplerState_MinFilterZ signature du XDK 6534
+824DD868 82339960 D3DDevice_SetSamplerState_SeparateZFilterEnable signature du XDK 6534
+824DDB40 82339C38 D3DDevice_SetSamplerState_MinMipLevel signature du XDK 6534
+824DDD20 82339E18 D3DDevice_SetSamplerState_TrilinearThreshold signature du XDK 6534
+824DD978 82339A70 D3DDevice_SetSamplerState_AnisotropyBias signature du XDK 6534
+824DDD78 82339E70 D3DDevice_SetSamplerState_HGradientExpBias signature du XDK 6534
+824DDDD0 82339EC8 D3DDevice_SetSamplerState_VGradientExpBias signature du XDK 6534
+824DDE28 82339F20 D3DDevice_SetSamplerState_WhiteBorderColorW signature du XDK 6534
+824DDE80 82339F78 D3DDevice_SetSamplerState_PointBorderEnable signature du XDK 6534
+824D2640 8233DA18 D3DDevice_SetTexture signature du XDK 6534
+824A3D40 -        D3DDevice_SetTexture_Inline copie de SetTexture propre à Katamari
+824DDFE0 8233A128 D3DDevice_SetStreamSource signature du XDK 6534
+824DE188 8233A2D0 D3DDevice_SetIndices signature du XDK 6534
+824D4B48 8233FEF0 D3DDevice_SetVertexDeclaration signature du XDK 6534
+824DE730 8233A950 D3DDevice_SetViewport signature du XDK 6534
+824DE4B8 8233A6D8 D3D_SetViewport signature du XDK 6534
+824DDEE0 82339FD8 D3DDevice_SetScissorRect signature du XDK 6534
+824DB8C8 823379C0 D3D_SetSurfaceClip signature du XDK 6534
+824DE868 8233AA88 D3DDevice_SetRenderTarget signature du XDK 6534
+824DEBD0 8233ADF0 D3DDevice_SetDepthStencilSurface signature du XDK 6534
+824DE7D0 8233A9F0 D3D_SetSurfaceInfo signature du XDK 6534
+824EFA58 8234F908 D3DDevice_SetPredication signature du XDK 6534
+826411C0 -        D3DDevice_SetCommandBufferPredication absente ici, ou laissée au jeu comme dans la base
+824D4CD8 82340080 D3DDevice_SetShaderGPRAllocation signature du XDK 6534
+824D3FE0 8233F378 D3D_CleanupGprAllocationSetup signature du XDK 6534
+824E67C8 82347548 D3DDevice_SetScreenExtentQueryMode signature du XDK 6534
+824D0488 82349C30 D3DDevice_UnsetAll signature du XDK 6534
+824DE3C0 8233A5E0 D3D_ResetAllState signature du XDK 6534
+82634B90 -        D3D_InvalidateConstants absente ici, ou laissée au jeu comme dans la base
+824E0518 82345FE0 D3DDevice_BlockUntilIdle signature du XDK 6534
+82636EC8 -        D3DDevice_SetRenderTarget_Thunk absente ici, ou laissée au jeu comme dans la base
+82636ED0 -        D3DDevice_GetRenderTarget absente ici, ou laissée au jeu comme dans la base
+82636F10 -        D3DDevice_GetDepthStencilSurface absente ici, ou laissée au jeu comme dans la base
+82636E40 -        D3DDevice_GetStreamSource absente ici, ou laissée au jeu comme dans la base
+82244B18 -        D3DDevice_GetViewport absente ici, ou laissée au jeu comme dans la base
+826370E8 8233A590 D3DDevice_SetClipPlane signature du XDK 6534
+82637138 -        D3DDevice_SetVertexFetchConstant absente ici, ou laissée au jeu comme dans la base
+824D4470 8233F818 D3DDevice_SetVertexShaderConstantB signature du XDK 6534
+824D44D0 8233F878 D3DDevice_SetPixelShaderConstantB signature du XDK 6534
+826374B0 8233F8D8 D3DDevice_SetVertexShaderConstantI signature du XDK 6534
+82637500 8233F930 D3DDevice_SetPixelShaderConstantI signature du XDK 6534
+8263ED90 -        D3DDevice_EndIndexedVertices absente ici, ou laissée au jeu comme dans la base
+824DC330 82338428 D3DDevice_GetRenderState_ZEnable signature du XDK 6534
+824DC390 82338488 D3DDevice_GetRenderState_ZFunc signature du XDK 6534
+824DC358 82338450 D3DDevice_GetRenderState_ZWriteEnable signature du XDK 6534
+824DBBF8 82337CF0 D3DDevice_GetRenderState_FillMode signature du XDK 6534
+824DBBC8 82337CC0 D3DDevice_GetRenderState_CullMode signature du XDK 6534
+824DBCC0 82337DB8 D3DDevice_GetRenderState_AlphaBlendEnable signature du XDK 6534
+824DC058 82338150 D3DDevice_GetRenderState_SeparateAlphaBlendEnable signature du XDK 6534
+824DC1A0 82338298 D3DDevice_GetRenderState_BlendFactor signature du XDK 6534
+824DBDE0 82337ED8 D3DDevice_GetRenderState_SrcBlend signature du XDK 6534
+824DBE70 82337F68 D3DDevice_GetRenderState_DestBlend signature du XDK 6534
+824DBD50 82337E48 D3DDevice_GetRenderState_BlendOp signature du XDK 6534
+824DBF50 82338048 D3DDevice_GetRenderState_SrcBlendAlpha signature du XDK 6534
+824DBFC0 823380B8 D3DDevice_GetRenderState_DestBlendAlpha signature du XDK 6534
+824DBEE0 82337FD8 D3DDevice_GetRenderState_BlendOpAlpha signature du XDK 6534
+824DBC30 82337D28 D3DDevice_GetRenderState_AlphaTestEnable signature du XDK 6534
+824DC0A0 82338198 D3DDevice_GetRenderState_AlphaRef signature du XDK 6534
+824DC0F0 823381E8 D3DDevice_GetRenderState_AlphaFunc signature du XDK 6534
+824DC3D8 823384D0 D3DDevice_GetRenderState_StencilEnable signature du XDK 6534
+824DC408 82338500 D3DDevice_GetRenderState_TwoSidedStencilMode signature du XDK 6534
+824DC470 82338568 D3DDevice_GetRenderState_StencilFail signature du XDK 6534
+824DC4A8 823385A0 D3DDevice_GetRenderState_StencilZFail signature du XDK 6534
+824DC4D8 823385D0 D3DDevice_GetRenderState_StencilPass signature du XDK 6534
+824DC438 82338530 D3DDevice_GetRenderState_StencilFunc signature du XDK 6534
+824DC5D0 823386C8 D3DDevice_GetRenderState_StencilRef signature du XDK 6534
+824DC5F0 823386E8 D3DDevice_GetRenderState_StencilMask signature du XDK 6534
+824DC610 82338708 D3DDevice_GetRenderState_StencilWriteMask signature du XDK 6534
+824DC540 82338638 D3DDevice_GetRenderState_CCWStencilFail signature du XDK 6534
+824DC578 82338670 D3DDevice_GetRenderState_CCWStencilZFail signature du XDK 6534
+824DC5A8 823386A0 D3DDevice_GetRenderState_CCWStencilPass signature du XDK 6534
+824DC508 82338600 D3DDevice_GetRenderState_CCWStencilFunc signature du XDK 6534
+824DC630 82338728 D3DDevice_GetRenderState_CCWStencilRef signature du XDK 6534
+824DC650 82338748 D3DDevice_GetRenderState_CCWStencilMask signature du XDK 6534
+824DC670 82338768 D3DDevice_GetRenderState_CCWStencilWriteMask signature du XDK 6534
+824DC6B8 823387B0 D3DDevice_GetRenderState_ClipPlaneEnable signature du XDK 6534
+824DC9F0 82338AE8 D3DDevice_GetRenderState_PointSize signature du XDK 6534
+824DCA48 82338B40 D3DDevice_GetRenderState_PointSizeMin signature du XDK 6534
+824DC998 82338A90 D3DDevice_GetRenderState_PointSpriteEnable signature du XDK 6534
+824DCAA0 82338B98 D3DDevice_GetRenderState_PointSizeMax signature du XDK 6534
+824DC860 82338958 D3DDevice_GetRenderState_MultiSampleAntiAlias signature du XDK 6534
+824DC888 82338980 D3DDevice_GetRenderState_MultiSampleMask signature du XDK 6534
+824DC6C8 823387C0 D3DDevice_GetRenderState_ScissorTestEnable signature du XDK 6534
+824DC778 82338870 D3DDevice_GetRenderState_SlopeScaleDepthBias signature du XDK 6534
+824DC830 82338928 D3DDevice_GetRenderState_DepthBias signature du XDK 6534
+824DC8C8 823389C0 D3DDevice_GetRenderState_ColorWriteEnable signature du XDK 6534
+824DC908 82338A00 D3DDevice_GetRenderState_ColorWriteEnable1 signature du XDK 6534
+824DC948 82338A40 D3DDevice_GetRenderState_ColorWriteEnable2 signature du XDK 6534
+824DC988 82338A80 D3DDevice_GetRenderState_ColorWriteEnable3 signature du XDK 6534
+824DD1B8 823392B0 D3DDevice_GetRenderState_TessellationMode signature du XDK 6534
+824DD148 82339240 D3DDevice_GetRenderState_MinTessellationLevel signature du XDK 6534
+824DD180 82339278 D3DDevice_GetRenderState_MaxTessellationLevel signature du XDK 6534
+824DCD10 82338E08 D3DDevice_GetRenderState_Wrap0 signature du XDK 6534
+824DCD20 82338E18 D3DDevice_GetRenderState_Wrap1 signature du XDK 6534
+824DCD30 82338E28 D3DDevice_GetRenderState_Wrap2 signature du XDK 6534
+824DCD40 82338E38 D3DDevice_GetRenderState_Wrap3 signature du XDK 6534
+824DCD50 82338E48 D3DDevice_GetRenderState_Wrap4 signature du XDK 6534
+824DCD60 82338E58 D3DDevice_GetRenderState_Wrap5 signature du XDK 6534
+824DCD70 82338E68 D3DDevice_GetRenderState_Wrap6 signature du XDK 6534
+824DCD80 82338E78 D3DDevice_GetRenderState_Wrap7 signature du XDK 6534
+824DCD90 82338E88 D3DDevice_GetRenderState_Wrap8 signature du XDK 6534
+824DCDA0 82338E98 D3DDevice_GetRenderState_Wrap9 signature du XDK 6534
+824DCDB0 82338EA8 D3DDevice_GetRenderState_Wrap10 signature du XDK 6534
+824DCDC0 82338EB8 D3DDevice_GetRenderState_Wrap11 signature du XDK 6534
+824DCDD0 82338EC8 D3DDevice_GetRenderState_Wrap12 signature du XDK 6534
+824DCDE0 82338ED8 D3DDevice_GetRenderState_Wrap13 signature du XDK 6534
+824DCDF0 82338EE8 D3DDevice_GetRenderState_Wrap14 signature du XDK 6534
+824DCE00 82338EF8 D3DDevice_GetRenderState_Wrap15 signature du XDK 6534
+824DCE50 82338F48 D3DDevice_GetRenderState_ViewportEnable signature du XDK 6534
+824DCF08 82339000 D3DDevice_GetRenderState_HighPrecisionBlendEnable signature du XDK 6534
+824DCFB8 823390B0 D3DDevice_GetRenderState_HighPrecisionBlendEnable1 signature du XDK 6534
+824DD068 82339160 D3DDevice_GetRenderState_HighPrecisionBlendEnable2 signature du XDK 6534
+824DD118 82339210 D3DDevice_GetRenderState_HighPrecisionBlendEnable3 signature du XDK 6534
+824DD1F0 823392E8 D3DDevice_GetRenderState_HalfPixelOffset signature du XDK 6534
+824DD220 82339318 D3DDevice_GetRenderState_PrimitiveResetEnable signature du XDK 6534
+824DD250 82339348 D3DDevice_GetRenderState_PrimitiveResetIndex signature du XDK 6534
+824DD278 82339370 D3DDevice_GetRenderState_AlphaToMaskEnable signature du XDK 6534
+824DD2A8 823393A0 D3DDevice_GetRenderState_AlphaToMaskOffsets signature du XDK 6534
+824DD2E8 823393E0 D3DDevice_GetRenderState_GuardBand_X signature du XDK 6534
+824DD318 82339410 D3DDevice_GetRenderState_GuardBand_Y signature du XDK 6534
+824DD340 82339438 D3DDevice_GetRenderState_DiscardBand_X signature du XDK 6534
+824DD370 82339468 D3DDevice_GetRenderState_DiscardBand_Y signature du XDK 6534
+824DD430 82339528 D3DDevice_GetRenderState_HiStencilEnable signature du XDK 6534
+824DD460 82339558 D3DDevice_GetRenderState_HiStencilWriteEnable signature du XDK 6534
+824DD490 82339588 D3DDevice_GetRenderState_HiStencilFunc signature du XDK 6534
+824DD4B8 823395B0 D3DDevice_GetRenderState_HiStencilRef signature du XDK 6534
+824DD4C8 823395C0 D3DDevice_GetRenderState_PresentInterval signature du XDK 6534
+824DD4E0 823395D8 D3DDevice_GetRenderState_PresentImmediateThreshold signature du XDK 6534
+824DD398 82339490 D3DDevice_GetRenderState_HiZEnable signature du XDK 6534
+824DD400 823394F8 D3DDevice_GetRenderState_HiZWriteEnable signature du XDK 6534
+824DC248 82338340 D3DDevice_GetRenderState_LastPixel signature du XDK 6534
+824DC298 82338390 D3DDevice_GetRenderState_LineWidth signature du XDK 6534
+824DC2E8 823383E0 D3DDevice_GetRenderState_Buffer2Frames signature du XDK 6534
+824DDC68 82339D60 D3DDevice_GetSamplerState_AddressU signature du XDK 6534
+824DDCB8 82339DB0 D3DDevice_GetSamplerState_AddressV signature du XDK 6534
+824DDD08 82339E00 D3DDevice_GetSamplerState_AddressW signature du XDK 6534
+824DDC10 82339D08 D3DDevice_GetSamplerState_BorderColor signature du XDK 6534
+824DD740 82339838 D3DDevice_GetSamplerState_MagFilter signature du XDK 6534
+824DD5B0 823396A8 D3DDevice_GetSamplerState_MinFilter signature du XDK 6534
+824DD850 82339948 D3DDevice_GetSamplerState_MipFilter signature du XDK 6534
+824DDA80 82339B78 D3DDevice_GetSamplerState_MipMapLodBias signature du XDK 6534
+824DDB30 82339C28 D3DDevice_GetSamplerState_MaxMipLevel signature du XDK 6534
+824DD968 82339A60 D3DDevice_GetSamplerState_MaxAnisotropy signature du XDK 6534
+824DD800 823398F8 D3DDevice_GetSamplerState_MagFilterZ signature du XDK 6534
+824DD670 82339768 D3DDevice_GetSamplerState_MinFilterZ signature du XDK 6534
+824DD8F0 823399E8 D3DDevice_GetSamplerState_SeparateZFilterEnable signature du XDK 6534
+824DDBB0 82339CA8 D3DDevice_GetSamplerState_MinMipLevel signature du XDK 6534
+824DDD60 82339E58 D3DDevice_GetSamplerState_TrilinearThreshold signature du XDK 6534
+824DD9D8 82339AD0 D3DDevice_GetSamplerState_AnisotropyBias signature du XDK 6534
+824DDDB8 82339EB0 D3DDevice_GetSamplerState_HGradientExpBias signature du XDK 6534
+824DDE10 82339F08 D3DDevice_GetSamplerState_VGradientExpBias signature du XDK 6534
+824DDE68 82339F60 D3DDevice_GetSamplerState_WhiteBorderColorW signature du XDK 6534
+824DDEC8 82339FC0 D3DDevice_GetSamplerState_PointBorderEnable signature du XDK 6534

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extracts the files of an Xbox 360 disc image (XDVDFS, XGD1/XGD2/XGD3), with no dependency.
+"""Extracts the files of an Xbox 360 disc image (XDVDFS, XGD1/XGD2/XGD3). Needs only Python 3.
 
 Usage: extract_xiso.py <image.iso> <output folder> [--list]
 """
@@ -18,7 +18,7 @@ def find_partition(f):
         f.seek(off + 32 * SECTOR)
         if f.read(len(MAGIC)) == MAGIC:
             return off
-    raise SystemExit("No XDVDFS volume found in this image")
+    raise SystemExit("No Xbox 360 file system found: this is not a disc image of an Xbox 360 game (or not a complete one)")
 
 
 def walk(f, base, sector, size, path, out):

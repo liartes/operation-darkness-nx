@@ -1,0 +1,2 @@
+# Operation Darkness : vide pour l'instant (liste de Beautiful Katamari retirée le 2026-12-30) ; à tirer de notre profil PGO.
+# Une fonction générée par ligne, la plus active d'abord ; tools/hot_layout.py --make-list-pgo

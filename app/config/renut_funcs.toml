@@ -1,0 +1,54 @@
+# Operation Darkness : limites de fonctions écrites à la main, avec leur preuve (reprises d'opdarkness_manifest.toml, branche
+# renut). Celles trouvées par outil sont dans ../overrides.toml.
+[functions]
+# Thunks sans prologue (saut terminal) atteints par un « b » : non détectés par l'analyse (2026-10-07)
+"0x828B24C8" = { end = 0x828B24E0 }
+"0x82896900" = { end = 0x82896908 }
+"0x8288F378" = { end = 0x8288F3A0 }
+# Thunk 0x82589EC8 (bctr) suivi d'une fonction sans prologue : l'analyse la commençait à 0x82589EE8, après le
+# « li r3,0 ; blr » de 0x82589EE0 vers lequel elle saute (branches conditionnelles non résolues).
+"0x82589EC8" = { end = 0x82589ED8 }
+"0x82589ED8" = { end = 0x82589F80 }
+# Trous du code (tools/trous.py, 2026-10-07) : blr isolés (fonctions vides, sans référence statique) et une
+# fonction d'appel ; les autres trous sont des enregistrements SEH (pointeur de thunk + pointeur de données).
+"0x8215DB88" = { end = 0x8215DB8C }
+"0x822F02A0" = { end = 0x822F02A4 }
+"0x82306170" = { end = 0x82306174 }
+"0x82306198" = { end = 0x8230619C }
+"0x82306288" = { end = 0x8230628C }
+"0x82310F70" = { end = 0x82310F74 }
+"0x82331D60" = { end = 0x82331D64 }
+"0x823C1440" = { end = 0x823C1444 }
+"0x823CDED0" = { end = 0x823CDED4 }
+"0x823CDF00" = { end = 0x823CDF04 }
+"0x824BC418" = { end = 0x824BC41C }
+"0x824E0590" = { end = 0x824E0594 }
+"0x824E45D0" = { end = 0x824E45D4 }
+"0x82523930" = { end = 0x82523934 }
+"0x82533290" = { end = 0x82533294 }
+"0x82574918" = { end = 0x8257491C }
+"0x8257C460" = { end = 0x8257C464 }
+"0x82585E08" = { end = 0x82585E0C }
+"0x8261CCA0" = { end = 0x8261CCA4 }
+"0x8261D7F8" = { end = 0x8261D7FC }
+"0x82643288" = { end = 0x8264328C }
+"0x8266C008" = { end = 0x8266C00C }
+"0x8266E0E0" = { end = 0x8266E0E4 }
+"0x82672938" = { end = 0x8267293C }
+"0x82672978" = { end = 0x8267297C }
+"0x82789250" = { end = 0x82789254 }
+"0x82789288" = { end = 0x8278928C }
+"0x8279FE60" = { end = 0x8279FE64 }
+"0x828B2DA0" = { end = 0x828B2DA4 }
+"0x828C3870" = { end = 0x828C3874 }
+"0x828C5260" = { end = 0x828C5264 }
+"0x828C52E0" = { end = 0x828C52E4 }
+"0x828C52F8" = { end = 0x828C52FC }
+"0x828C5310" = { end = 0x828C5314 }
+"0x828C5328" = { end = 0x828C532C }
+"0x828C5348" = { end = 0x828C534C }
+"0x8247EC30" = { end = 0x8247EC4C }  # décale r5..r9 d'un registre puis saute (b) : fonction d'appel
+# 2026-10-09 : précédées d'un bl vers une fonction sans retour (exit), donc écartées par tools/candidats.py.
+"0x8225F300" = { end = 0x8225F308 }  # li r3,8 ; blr : FATAL « unregistered function » en attaquant avec Edward (mission 1)
+"0x824A9B80" = { end = 0x824A9B88 }  # mr r3,r5 ; b : fonction d'appel
+"0x824B9858" = { end = 0x824B9860 }  # mr r3,r5 ; b : fonction d'appel

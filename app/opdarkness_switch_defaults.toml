@@ -1,0 +1,84 @@
+# Operation Darkness, version Switch : réglages fixes compilés dans le .nro (app/CMakeLists.txt, src/renut_app.h
+# BuiltInConfig), appliqués avant le opdarkness.toml de la carte SD, qui peut encore changer chaque clé pour les essais.
+# Règle (docs/ultimate-rebase-plan.md, partie 7) : image identique à la 1.0.0 par défaut ; une clé éteinte dans la base le
+# reste, sauf celles nommées ici. Seulement ce qui diffère des valeurs du code, ou ce qui est un choix de l'utilisateur.
+# Un seul fichier *_switch_defaults.toml doit exister dans app/ (cmake/natives_fixed.cmake le cherche par son nom).
+
+# Rendu reNut sur deko3d.
+banjo_renderer = "renut"
+renut_gpu_backend = "deko3d"
+# Fil de rendu séparé (renut_direct = false) : la base s'en passe, mais notre fil de dessin est très occupé pour peu de dessins. Lite, mission 1 en
+# combat, 2026-12-31 : 59,7 images/s et 17 images manquées par minute avec, 59,0 à 59,2 et 43 à 54 sans. Accord de l'utilisateur le même jour
+# (docs/ultimate-rebase-plan.md, notes de l'étape 8). Dessin rapide et relais des couleurs : les valeurs de la base, rien à écrire.
+renut_direct = false
+# Ne pas allumer banjo_renut_all_surface_headers contre la brume : la base demande alors banjo_renut_chain_reuse = false, ce qui
+# ferme tout le dessin rapide (docs/ultimate-rebase-plan.md, partie 7).
+
+# Image de la 1.0.0 : l'échantillonnage du jeu (4 = le sien), sans lissage ajouté, ombres et effets à la taille d'origine.
+msaa_level = 4
+banjo_renut_smaa = false
+# La courbe de luminosité que le jeu charge (D3DDevice_SetGammaRamp), éteinte dans la base : sans elle l'image est plus claire
+# d'environ 14 niveaux sur 255 dans les tons moyens (mesuré le 2026-12-30 contre la 1.0.0, qui l'applique toujours).
+banjo_renut_game_gamma = true
+renut_aa_handheld = "Off"
+renut_aa_docked = "Off"
+renut_post_process_precision = "Game"
+renut_shadow_resolution = "1x"
+# Shaders de composition de Nuts & Bolts : ceux du jeu restent à relever (étape 4), rien d'ici là.
+banjo_renut_smaa_after_ps = ""
+# Sans liste, la base prend chaque image pour un menu et la dessine toujours en 720 lignes : la définition dynamique ne faisait rien
+# (GPU à 99 % sur la Lite le 2026-12-30). Avec ce réglage, la définition vaut pour toutes les images, menus compris, comme la 1.0.0.
+asura_renut_scale_without_composite_list = true
+
+# Définition : 1280x720 au plus, en portable comme sur la télé (choix de l'utilisateur, 2026-10-13), et définition dynamique
+# jusqu'à 360 (la fluidité avant tout). Le régulateur de la base remplace celui de la 1.0.0 (étape 4 du rebase) : ses paliers sont
+# 720 / 630 / 540 / 450 / 360, et son budget est le plus grand de banjo_renut_dynamic_gpu_ms et du temps du processeur par image
+# (sasrt_dynamic_cpu_aware, allumée dans le code). C'est la règle que nos deux seuils de la 1.0.0 (21 et 18 ms) imitaient à la main :
+# ne pas descendre quand c'est le processeur qui limite. À juger sur la console à l'étape 8.
+banjo_renut_render_height_handheld = 720
+banjo_renut_render_height_docked = 720
+banjo_renut_display_height_docked = 720
+banjo_renut_dynamic_resolution_handheld = true
+banjo_renut_dynamic_resolution_docked = true
+banjo_renut_dynamic_handheld_low = 360
+banjo_renut_dynamic_handheld_high = 720
+banjo_renut_dynamic_docked_low = 360
+banjo_renut_dynamic_docked_high = 720
+banjo_renut_dynamic_steps = 3
+sasrt_dynamic_lines_handheld = 45
+sasrt_dynamic_lines_docked = 45
+# 60 images/s : 16,7 ms, moins une petite marge. 2 s entre deux changements vers le bas, comme la 1.0.0 (la base : 5).
+banjo_renut_dynamic_gpu_ms = 16.0
+banjo_renut_dynamic_down_s = 2.0
+
+# Envoi au GPU et rythme d'affichage : comme la 1.0.0 et comme le jeu livré avec la base (Katamari les allume aussi).
+banjo_deko3d_kick_submit = true
+banjo_deko3d_eager_kicks = true
+banjo_display_sync = true
+
+# Recherche des objets du système sans verrou (port 401 de la base) : jusqu'à 11 510 recherches par seconde relevées ici, la base la conseille à
+# partir de 10 000. Essayée le 2026-12-31 sur PC et dans l'émulateur, mission 1 en combat : même jeu, verrou plus jamais pris.
+kernel_handle_lookup_striped = true
+
+# Quatre cœurs : seulement par un forwarder fait par Sphaira pour ce .nro, comme la 1.0.0 (l'identifiant ci-dessous est celui du
+# chemin habituel ; un autre dossier est reconnu aussi). Jamais "auto" : lancé depuis Sphaira lui-même, le jeu écrirait son fichier
+# de droits pour Sphaira (vu sur la Lite le 2026-12-30).
+banjo_forwarder_program_id = "05878026D4906000"
+
+# Jeu.
+license_mask = 1
+# Boutons A, B, X, Y selon leur lettre, comme les jeux Switch (demande de l'utilisateur, 2026-10-13).
+input_xbox_layout = false
+# Toute manette est le joueur 1, celui qui a le profil (port 552 de la base). Sans cela, une manette sans fil ajoutée à la console est le joueur 2 et
+# START avec elle donne « Unable to save or load data without a gamer profile » : ni chargement ni sauvegarde (vu sur la Lite, 2026-12-31). Le jeu se joue
+# seul (son mode à plusieurs passait par le Xbox Live). Accord de l'utilisateur le même jour.
+input_single_player = true
+
+# Journal sur la carte (logs/) ; ni surveillance, ni contrôle des copies natives pendant une partie.
+log_level = "info"
+# Un fil à part écrit le journal : sinon le jeu et le rendu attendent la carte SD (valeur du code, redite ici : un test de la
+# base la demande dès que le journal est allumé).
+log_file_writer = true
+banjo_stall_watch_seconds = 0
+banjo_hot_guard_calls = 0
+banjo_hot_guard_period = 0

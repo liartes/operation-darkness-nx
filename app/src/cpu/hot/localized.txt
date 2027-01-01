@@ -1,0 +1,2 @@
+# Operation Darkness : vide pour l'instant (liste de Beautiful Katamari retirée le 2026-12-30) ; à remplir à l'étape 7 du
+# rebase (docs/ultimate-rebase-plan.md). Une ligne : <adresse> [options] <quoi> ; tools/localize_native.py --list.

@@ -1,0 +1,2 @@
+# Operation Darkness : vide pour l'instant (liste de Beautiful Katamari retirée le 2026-12-30) ; à tirer de notre profil PGO.
+# appelant appelée ; tools/pgo_hot_edges.py, tools/inline_leaves.py --hot

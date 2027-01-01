@@ -1,0 +1,35 @@
+# Operation Darkness (Switch) - player settings. Every other setting is built into the program.
+# Delete this file and the game writes it again at the next start.
+
+# Face buttons: false = by letter (the Switch's A is the game's A), true = by position, as on an Xbox pad (bottom = A).
+input_xbox_layout = false
+
+# Every controller is player 1 (the game is played alone). Single Joy-Cons are held sideways.
+input_joycon_sideways = true
+# With it, a single Joy-Con's stick is turned for the sideways grip.
+input_joycon_sideways_stick = true
+
+# The first launch compares every game file with the original disc's (a few minutes, once). false = never.
+# Delete files_checked.txt, next to the NRO, to do it again.
+od_verify_files = true
+
+# Button mapping: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""

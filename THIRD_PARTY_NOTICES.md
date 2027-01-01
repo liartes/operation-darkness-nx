@@ -1,54 +1,108 @@
 # Third-party notices
 
-operation-darkness-nx (an unofficial Switch port of Operation Darkness) is built on the work of other projects. Their
-licenses apply to their code and to the parts of this repository derived from it. The rest of this repository is
-under the GPL-3.0 (`LICENSE`).
+operation-darkness-nx (an unofficial Switch port of Operation Darkness) is made from
+[renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base) by ChanseyIsTheBest, and built on the
+work of other projects. Their licenses apply to their code and to the parts of this repository derived from it. The base's own
+code is copyright (c) 2026 ChanseyIsTheBest, the code written for Operation Darkness copyright (c) 2026 Liartes; both are under
+the license of the folder they are in (see below). In the notes that follow, "this port" and "this base" are the base.
 
 ## Projects this port is derived from
 
 | Project | Used for | License |
 |---|---|---|
-| [sa2-nx](https://github.com/ChanseyIsTheBest/sa2-nx) by ChanseyIsTheBest (commits `fdd6f14` and `adf3a4e`), itself derived from [masseffect-nx](https://github.com/nebadasSwifty/masseffect-nx) by NebadasSwifty, [NFSMW-NX](https://github.com/StevensND/nfsmw-nx) by StevensND and [NFSMW Recompiled](https://github.com/madelrandel-blip/NFSMW-Recompiled) by madelrandel-blip | The SDK fork with its Horizon (Switch) layer, the code generator and its build-time rewrites, the Switch toolchain; the native renderer (`src/me`, `src/cpu`, imported unchanged by `tools/import_rendu_sa2.sh`); the reNut renderer as it carries it (`src/renut_engine`, `tools/renut`, imported by `tools/import_renut_sa2.sh`, with this port's changes marked `opdarkness`) | GPL-3.0; BSD-3-Clause for the SDK |
-| [reNut](https://github.com/masterspike52/reNut) by masterspike52, as banjo-nx and sa2-nx carry it | `src/renut_engine`: the Direct3D-level renderer the game is drawn with | reNut has no license file (see below); the parts written by banjo-nx, sa2-nx and this port: GPL-3.0 |
-| [renut-nx](https://github.com/ChanseyIsTheBest/renut-nx) (formerly banjo-nx), [renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base) and [rr6-nx](https://github.com/ChanseyIsTheBest/rr6-nx) by ChanseyIsTheBest | The methods and code behind the localized copies of hot functions (`src/masse`, `tools/copies_masse.py`), the four-core mode and its forwarder (`tools/forwarder`, SDK patch), the XMA frame cache, the snapshot delta marks and masks, the critical sections read through the processor control region, the lock-free render queue, `tools/fma_single.py`, the GLSL passes of `src/od_passes_glsl.cpp` and the deko3d renderer tuning (`banjo_renut_*`, `banjo_deko3d_*`) | GPL-3.0 |
-| [NFSMW-NX](https://github.com/StevensND/nfsmw-nx) by StevensND (branch `deko3d-implementation`) | The deko3d shader path through SPIRV-Cross behind `src/od_chaine_deko3d.cpp` and `src/od_deko3d_glsl.cpp` | GPL-3.0 |
-| [torchlight-nx](https://github.com/liartes/torchlight-nx) | The scripted controller, the PGO and installation methods, the 2 MB guest window and the faster `BaseHeap::AllocRange` (SDK patch), `patches/glslang-verrou.patch` | GPL-3.0 |
-| [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) by Tom Clay, with portions from [Xenia](https://xenia.jp) (Ben Vanik and the Xenia contributors) | Code generator, Xbox 360 kernel and runtime (linked into the NRO) | BSD-3-Clause |
-| [plume](https://github.com/renderbag/plume) by renderbag and contributors, with banjo-nx's deko3d back end | The graphics layer the renderer draws through (deko3d on the Switch) | MIT |
-| [XenosRecomp](https://github.com/hedge-dev/XenosRecomp) by hedge-dev and contributors (reblue fork, with reNut's and banjo-nx's changes) | The Xenos shader translator, built into the NRO for the console's own shader translation | MIT |
-| [uam](https://github.com/devkitPro/uam) by fincs, with the patches of SwitchWakerHD and banjo-nx | The deko3d shader compiler (Mesa's nouveau code generator), linked into the NRO | zlib (uam), MIT (Mesa's files), MPL-2.0 (SwitchWakerHD's patches) |
+| [renut-nx](https://github.com/ChanseyIsTheBest/renut-nx) (banjo-nx: Banjo-Kazooie: Nuts & Bolts) by ChanseyIsTheBest | The tree this port started from: the SDK fork, the app, the tools, the renderer's adaptation, plume's deko3d back end, the shader passes | GPL-3.0 |
+| [sa2-nx](https://github.com/ChanseyIsTheBest/sa2-nx), [futari-nx](https://github.com/ChanseyIsTheBest/futari-nx), Peggle 2's and Sonic & All-Stars Racing Transformed's ports by ChanseyIsTheBest | CPU rounds, built-in settings, release shader files, fixes | GPL-3.0 |
+| [masseffect-nx](https://github.com/nebadasSwifty/masseffect-nx) by NebadasSwifty | The structure of `app/`, `app/src/me` | GPL-3.0 |
+| [nfsmw-nx](https://github.com/StevensND/nfsmw-nx) by StevensND | The Horizon (Switch) layer of the SDK, the profiling and PGO method, scripts and the toolchain file | GPL-3.0; the SDK parts BSD-3-Clause |
+| NFSMW-Renut by [StevensND](https://github.com/StevensND) | Its hand-off of 2026-12-13, written for this base: the shared fourth core, Status Monitor's thread, the learned chunks, changed constants in every delta, the interval memo, the notes on XDK 2.0.2135 (ports 758-762) | GPL-3.0 |
+| [NFSMW Recompiled](https://github.com/madelrandel-blip/NFSMW-Recompiled) by madelrandel-blip | The recompilation project the ports above started from | GPL-3.0 |
+| [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) by Tom Clay, with portions from [Xenia](https://xenia.jp) (Ben Vanik and the Xenia contributors) | `sdk/` | BSD-3-Clause (`sdk/LICENSE`) |
+| [XenosRecomp](https://github.com/hedge-dev/XenosRecomp) by hedge-dev and contributors, with the changes of the ports above and this one | `shaders/`, `app/thirdparty/reblue-XenosRecomp` | MIT |
+| [culdcept-nx](https://github.com/ChanseyIsTheBest/culdcept-nx) and [culdcept-nx-installer](https://github.com/ChanseyIsTheBest/culdcept-nx-installer) by ChanseyIsTheBest | The audio and movie re-encodes' method: NAME.xmo (`sdk/include/rex/filesystem/xmo.h`, `sdk/src/filesystem/xmo.cpp`), the XMA emulation's Opus frames (`sdk/src/audio/xma_context.cpp` DecodeXmoFrame, `sdk/src/audio/xmo_opus.*`), `tools/switch/nxvideo` (base port 259) | GPL-3.0 |
+| rr6-nx and rr6-nx-installer (Ridge Racer 6's Switch port), sasrt-nx (Sonic & All-Stars Racing Transformed's) | The LZ4 / ZXC block files (`sdk/src/filesystem/lz4_blocks.cpp`), the H.265 movies' container and reader (`sdk/include/rex/filesystem/sfd_hevc.h`, `sdk/src/filesystem/sfd_hevc.cpp`), NAME.opcm (`sdk/include/rex/filesystem/opus_pcm.h`, `sdk/src/filesystem/opus_pcm.cpp`), sasrt-nx's NAME.xmop (in `xmo.*`), the lookup of re-encoded files (`sdk/src/filesystem/devices/host_path_*`) (base port 259) | GPL-3.0 |
+| Ridge Racer 6 Recomp by Sirhalo23 | XMASetLoopData's loop data read as the caller passes it, the loop fields written one atomic word at a time (its `src/xma_loop_fix.cpp`, through rr6-nx: `rex::audio::SetContextLoopFields` in `sdk/include/rex/audio/xma/context.h`, base port 463) | BSD-3-Clause (`docs/licenses/RidgeRacer6-Recompilation-BSD-3-Clause.txt`) |
+| [blacklight_reswitch](https://github.com/lemasterxar5/blacklight_reswitch) by lemasterxar5, after [celosia-nx](https://github.com/lemasterxar5/colosia-nx); lsfg-deko3d by PalindromicBreadLoaf (its runtime subset, from NaGaa95's Cemu-nx 1.3.3) | LSFG frame generation (pgr4-nx, 2026-12-11): `app/thirdparty/lsfg-deko3d`, `app/src/renut_engine/gpu/backend/lsfg_present.cpp` and its present-path hooks. The shaders are Lossless Scaling's (Lossless.dll, THS): not in this repository and never distributed; each player prepares the cache from their own copy | GPL-3.0-or-later (lsfg-deko3d), GPL-3.0 |
+| nfsmw-nx by StevensND and its contributors, through BanhMi93P's spacemarine-nx and evil_within-nx, dmc_devil-nx and mw3-nx | LSFG's shader cache made on the console from the player's own Lossless.dll (base port 1120): `app/src/renut_engine/gpu/backend/lsfg_dxbc.cpp`, `lsfg_translate.cpp`, `lsfg_prepare.cpp` | GPL-3.0-or-later |
+| [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) by the Khronos Group and Arm Limited | Its core and GLSL back end, unmodified (`app/thirdparty/spirv-cross`, base port 1120) | Apache-2.0 or MIT (`app/thirdparty/spirv-cross/LICENSE`, `LICENSE-MIT.txt`) |
+| [edge_of_time_nx](https://github.com/boraeskicioglu/edge_of_time_nx) by boraeskicioglu (Spider-Man: Edge of Time's Switch port) | Four fixes written anew after its patches: deko3d's vertex buffer bind, the XMA context's word updates (after its `xma_fields.h`, BSD-3-Clause), the images of the renderer's own passes in the barrier tracking, emptied slots (ports 774-777) | GPL-3.0-or-later |
+| [N_PLUS-NX](https://github.com/JediSolar1/N_PLUS-NX) by JediSolar1 | The hook signature table of XDK 2.0.6274 (`tools/xdk_2.0.6274_renut_sigs.json`) with its notes (docs/xdk-notes.md), and a tool fix (ports 747 and 748) | GPL-3.0 |
+| [Project G.E.C.K.](https://github.com/robzilla10001/Project_G.E.C.K.) by robzilla10001 | Fixes to this base's own files, from its overlay (ports 739, 740, 743, 747 and 748); early depth for listed shaders and the drawn multisampled resolve with its two shaders (ports 751 and 752); one idea written anew (port 746). Used with its author's permission | Its own files AGPL-3.0, used here by permission; the rest GPL-3.0 and, in the SDK, BSD-3-Clause |
+| [blacklight_reswitch](https://github.com/lemasterxar5/blacklight_reswitch) by lemasterxar5 | Its hand-written natives in `natives/blacklight`. `natives/` also lists the natives of [F3NX](https://github.com/YottaImoto/F3NX) by YottaImoto and [nier-nx](https://github.com/LoLrD/nier-nx) by LoLrD, whose code is this base's own (port 754) | GPL-3.0 |
+| [torchlight-nx](https://github.com/liartes/torchlight-nx) by Liartes (Torchlight's Switch port) | The scripted controller (`app/src/opdarkness/od_enregistreur.cpp`), the scripts of `tools/linux`, the method | GPL-3.0 |
+| [ds2-nx](https://github.com/liartes/ds2-nx) by Liartes (Dark Souls II: Scholar of the First Sin's Switch port), based on [MajulaRecomp](https://github.com/hazevauks/MajulaRecomp) by hazevauks | The drawing of the Switch button pictures: DXT5 blocks, lettering, neutral discs (`app/src/opdarkness/od_boutons_dessin.cpp`, from its `app/src/ds2_button_icons.cpp`) | GPL-3.0 |
 
-**reNut.** The reNut repository has no license file. sa2-nx states that its author permits its reuse in these ports;
-this port uses it as sa2-nx carries it. If you are reNut's author and want something changed, please open an issue.
+Ports 471-477 (2026-12-01) are this repository's own code after ideas from these ports (GPL-3.0; no code taken): VasilkovND's ds2-nx, ramonDias07's Budokai3-nx, VibePorter's Dunwall, malinkin-s's naruto-rise-of-a-ninja-nx, ipungsx's condemnedCOx360-Port-Switch and Thorhax's usf4-nx; docs/ultimate-fixes.md credits each.
 
-### Changes to these projects
+Ports 481-483 (2026-12-02) take their changes from BanhMi93P's sleeping-dogs-nx v1.0.4 / v1.0.5 (GPL-3.0), as earlier rows did from its v1.0.3 (ports 399-402, 414, 417-419); docs/ultimate-fixes.md credits each.
 
-The files in `patches/` are changes to the projects above, to apply on top of the listed commits
-(`patches/README.md`). Each patch is under the license of the project it changes, so it can be reused there:
+Ports 484-504 (2026-12-02) take their changes from pgr3-nx (Project Gotham Racing 3's Switch port, GPL-3.0), 489's title playlist player from hexic2-nx (Hexic 2's); docs/ultimate-fixes.md credits each.
 
-| Patch | Applies to | License |
-|---|---|---|
-| `sa2-nx-sdk.patch` | `sdk/` of sa2-nx at `fdd6f14` (the ReXGlue SDK with its Horizon layer): critical sections, threading and four-core mode, guest memory, clocks, input, XMA cache, code generator options, glslang with HLSL | BSD-3-Clause |
-| `glslang-verrou.patch` | glslang (`sdk/thirdparty/glslang`) | BSD-3-Clause |
-| `plume-diagnostics.patch` | plume as sa2-nx carries it (applied by `tools/import_renut_sa2.sh`) | MIT |
-| `xenosrecomp-opdarkness.patch` | reblue-XenosRecomp as sa2-nx carries it (applied by `tools/import_renut_sa2.sh`) | MIT |
+Ports 505-508 (2026-12-02) take their changes from BanhMi93P's dmc_devil-nx v1.0.1 (GPL-3.0; 507 is Gears-NX's, through it), as ports 338-357 did from its v1.0.0; docs/ultimate-fixes.md credits each.
+
+Ports 509-510 (2026-12-02) take their changes from ssasr-nx (Sonic & SEGA All-Stars Racing's Switch port, GPL-3.0), and the installer's matching commit from ssasr-nx-installer; docs/ultimate-fixes.md credits each.
+
+The Horizon (Switch) layer added to `sdk/` is under the SDK's BSD-3-Clause license, and the changes in `shaders/` and
+`app/thirdparty/reblue-XenosRecomp` under XenosRecomp's MIT license, so they can be reused by other ports. The rest of
+this repository (`app/`, `tools/`, `docs/`) is GPL-3.0 (`LICENSE`).
+
+## The deko3d renderer (app/src/renut_engine, app/thirdparty)
+
+- **reNut** (github.com/masterspike52/reNut, by reNut and masterspike52): the Direct3D-level renderer in
+  `app/src/renut_engine/gpu`, through banjo-nx's adaptation. reNut has no licence file; its author permits the user's
+  ports to reuse it.
+- **plume** (`app/thirdparty/plume`): MIT; its deko3d back end (`plume_deko3d*`) is banjo-nx's, under the same licence.
+- **uam** (`app/thirdparty/uam`): zlib (uam), MIT (the Mesa files it imports), MPL-2.0 (SwitchWakerHD's patches).
+- **reblue-XenosRecomp** (`app/thirdparty/reblue-XenosRecomp`): MIT, with its own third-party folder (zstd, xxHash,
+  smol-v, DXC) under their licences.
+- **Dear ImGui** (`app/thirdparty/imgui`, the PC build's overlay): MIT.
+- **The game menu's fonts** (Dear ImGui's `misc/fonts`, embedded in the build: `app/src/game_menu_fonts_packed.h`): ProggyTiny by
+  Tristan Grimmer (free, its licence: MIT-style); Roboto by Christian Robertson (Apache License 2.0); Karla by Jonathan
+  Pinhorn (SIL Open Font License 1.1); Cousine by Steve Matteson (SIL Open Font License 1.1, as the font file's own
+  name table and Dear ImGui's docs/FONTS.md say). The default ("System") is the console's own shared font, read at run
+  time, not shipped.
+- **deko3d** (devkitPro): zlib, linked from devkitPro's portlibs.
+- **MAKO Scaler** (github.com/eugeniosegala/MAKO, Copyright (C) 2025-2026 Eugenio Segala and contributors):
+  GPL-3.0-or-later. Its spatial reconstruction shader (`engine/mako-render/src/shaders/spatial_scaling.comp`) as
+  `app/src/renut_engine/gpu/shaders/host/ui_upscale_mako_ps.hlsl` (banjo_renut_upscale_filter 6), the same arithmetic
+  as a pixel pass.
+- **CMAA2, Conservative Morphological Anti-Aliasing 2** (github.com/GameTechDev/CMAA2, by Filip Strugar; Copyright (c) 2018,
+  Intel Corporation): Apache License 2.0, its text in `app/thirdparty/cmaa2/LICENSE.txt`. The anti-aliasing "CMAA2"
+  (renut_aa_handheld / _docked). Changed: `CMAA2.hlsl`'s compute passes, with their lists over a buffer, are written anew as
+  compute passes and draws for the Tegra X1 (`app/src/renut_engine/gpu/shaders/host/cmaa2_*`, `render/cmaa2.cpp`); the edges, shapes and
+  blends are the same algorithm's.
+- **AMD FidelityFX Super Resolution 3.1** (github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK, 1.1.4): MIT. The upscaler's
+  passes as mf2_nx and tw2de_nx have them (converted there from the xc1fsr port's sources) in
+  `app/src/renut_engine/gpu/shaders/host/fsr3_original_*_cs.deko3d.glsl`, driven by `render/fsr3_original.cpp`; and our own
+  shorter form of the same algorithm in `shaders/host/fsr3_*_ps.deko3d.glsl` and `render/fsr3.cpp`
+  (banjo_renut_upscale_filter 7):
+
+  > Copyright (C) 2024 Advanced Micro Devices, Inc.
+  >
+  > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  > documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+  > rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+  > persons to whom the Software is furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+  > Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+  > WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  > COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  > OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Libraries
 
-Libraries linked into the NRO. Except for SPIRV-Cross and rpmalloc, they come from the SDK tree of sa2-nx (ReXGlue SDK
-v0.10.0 and its submodules) or from devkitPro.
+Libraries used by the SDK, the NRO and the code generator, in `sdk/thirdparty`, each with its own license file:
 
 | Library | License |
 |---|---|
-| [FFmpeg](https://ffmpeg.org) (libavcodec, libavutil: the XMA audio decoder), as configured by sa2-nx | LGPL-2.1-or-later (configured without GPL parts) |
+| [FFmpeg](https://ffmpeg.org) (libavcodec, libavutil: the XMA, WMA and WMV decoders) | LGPL-2.1-or-later |
 | [libmspack](https://www.cabextract.org.uk/libmspack/) by Stuart Caie (LZX decompression) | LGPL-2.1 |
-| [glslang](https://github.com/KhronosGroup/glslang) | BSD-3-Clause and others (see its LICENSE.txt) |
+| [glslang](https://github.com/KhronosGroup/glslang) | BSD-3-Clause and others |
 | [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) | Apache-2.0 |
-| [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) (tag `vulkan-sdk-1.4.304.0`) | Apache-2.0 |
 | [SPIRV-Headers](https://github.com/KhronosGroup/SPIRV-Headers), [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) | MIT, Apache-2.0 |
-| [rpmalloc](https://github.com/mjansson/rpmalloc) 1.4.5 by Mattias Jansson | Public domain, or MIT |
-| [deko3d](https://github.com/devkitPro/deko3d) by fincs, from devkitPro | zlib |
-| [Dear ImGui](https://github.com/ocornut/imgui) | MIT |
+| [Vulkan Memory Allocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) | MIT |
 | [fmt](https://github.com/fmtlib/fmt), [spdlog](https://github.com/gabime/spdlog) | MIT |
 | [xxHash](https://github.com/Cyan4973/xxHash) | BSD-2-Clause |
 | [SIMDe](https://github.com/simd-everywhere/simde) | MIT |
@@ -57,23 +111,49 @@ v0.10.0 and its submodules) or from devkitPro.
 | [utfcpp](https://github.com/nemtrif/utfcpp) | BSL-1.0 |
 | [CLI11](https://github.com/CLIUtils/CLI11) | BSD-3-Clause |
 | [libnx](https://github.com/switchbrew/libnx) and the devkitA64 runtime (newlib, libstdc++) | ISC; newlib and GCC runtime licenses |
+| zlib and Zstandard, from devkitPro's Switch portlibs | zlib License; BSD-3-Clause |
+| [LZ4](https://github.com/lz4/lz4) 1.10.0 by Yann Collet (`sdk/thirdparty/lz4/lz4.c`, stored here: the decoder of the game files packed as LZ4 blocks) | BSD-2-Clause |
+| [ZXC](https://github.com/hellobertrand/zxc) 0.15.0 by Bertrand Lebonnois (`sdk/thirdparty/zxc`, stored here: the decoder of the game files packed as ZXC blocks), with [rapidhash](https://github.com/Nicoshev/rapidhash) by Nicolas De Carli | BSD-3-Clause; MIT |
+| [libopus](https://opus-codec.org) 1.3 (devkitPro's `switch-libopus`, linked into the Switch build: the decoder of the sounds an installer re-encodes to Opus; a PC build loads the system's at run time; `sdk/src/audio/celt_short.cpp` is written after its CELT decoder and carries its notice) | BSD-3-Clause |
+| [FFmpeg](https://ffmpeg.org) 7.1 as devkitPro's `switch-ffmpeg` builds it, with averne's nvtegra backend (`tools/switch/nxvideo`, built as the static library `renut_nxvideo` whose only global symbols are `nxv_*`, in the NRO only of a port whose movie player calls it: the H.265 movies' decoder on the Switch's NVDEC, and its software decoder) | GPL (built with `--enable-gpl`); LGPL-2.1-or-later sources |
+
+Only for builds on a computer or for the tests, never in the Switch NRO: SDL3 (zlib), the Vulkan loader (Apache-2.0),
+Catch2 (BSL-1.0).
+
+`tools/ppc_tests/gen_spec_cases.py` (a test, port 1152) follows the instruction tests of
+ps3recomp (`tools/test_ppu_lift.py`), under this licence:
+
+> MIT License
+>
+> Copyright (c) 2026 Ned Heller / sp00nznet
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+> documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+> rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+> persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+> Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+> WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+> COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+> OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### FFmpeg and libmspack (LGPL)
 
-The NRO links FFmpeg and libmspack statically, as they are in the SDK tree of sa2-nx (its own changes to FFmpeg are
-listed in its THIRD_PARTY_NOTICES.md). Everything needed to rebuild and relink the NRO with a modified version of
-either library is described in `README.md` (Building from source) and is available from the projects above.
+Everything needed to rebuild and relink the NRO with a modified version of either library is in this repository and in
+[docs/building.md](docs/building.md).
 
 ## Game data
 
-This repository contains no assets or program code from Operation Darkness. The NRO contains the game's program code,
-recompiled from the player's own copy at build time, and no game data. The game's shaders are found in the player's
-own game files and translated on the player's console. Some settings descriptions name shaders of the game by the
-hash the renderer gives them; these hashes contain no game data. The NRO's icon is the game's cover art, which belongs
-to its owner.
+This repository contains no assets or program code from Operation Darkness. It holds the names, sizes and the first bytes of the
+SHA-256 of the game's files (`app/src/opdarkness/od_fichiers_liste.inc`), to check the player's own copy, and a list of drawing
+settings and shader hashes (`app/src/opdarkness/shaders/od_recueil.inc`), to prepare the shaders found in that copy. The NRO
+contains the game's program code, recompiled from a copy of the game at build time, and no game data.
 
 ## Trademarks
 
-Operation Darkness is a trademark of its respective owner (the game was developed by Success and published in North
-America by Atlus). Nintendo Switch is a trademark of Nintendo. Xbox 360 is a trademark of Microsoft. This project is
-not affiliated with or endorsed by any of them.
+Operation Darkness is a trademark of its respective owner (the game was developed by Success and published in North America by
+Atlus); the NRO's icon is its cover artwork, which belongs to its owner and is not in this repository. Nintendo Switch is a
+trademark of Nintendo. Xbox 360 is a trademark of Microsoft. This project is not affiliated with or endorsed by any of them.

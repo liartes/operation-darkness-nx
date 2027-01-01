@@ -1,0 +1,2 @@
+# Operation Darkness : vide pour l'instant (liste de Beautiful Katamari retirée le 2026-12-30) ; relevé à faire sur le PC.
+# <appelant> <appelée> <pour 10 000 appels, une colonne par scène> ; tools/busy_calls.py
